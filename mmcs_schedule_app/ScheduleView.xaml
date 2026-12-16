@@ -15,8 +15,8 @@
             IconImageSource="exit_to_app_dark.png"
             Clicked="OnExitClicked"/>
     </ContentPage.ToolbarItems>
+    <Grid>
     <StackLayout>
-        <ActivityIndicator x:Name="LoadingIndicator" Color="{StaticResource Brand}" IsRunning="False" IsVisible="False"/>
         <local:StatusBanner x:Name="Banner" RetryClicked="Banner_RetryClicked"/>
         <ListView ItemsSource="{Binding GroupedLessons}"
                   IsGroupingEnabled="True"
@@ -59,7 +59,7 @@
                     <ViewCell>
                         <Grid Padding="16,14,16,6" ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Title}" Style="{StaticResource Muted}"
-                                   FontFamily="OpenSansSemibold" FontSize="12" TextTransform="Uppercase"
+                                   FontFamily="OpenSansSemibold" TextTransform="Uppercase"
                                    CharacterSpacing="1.2">
                                 <Label.Triggers>
                                     <DataTrigger TargetType="Label" Binding="{Binding IsToday}" Value="True">
@@ -75,4 +75,7 @@
             </ListView.GroupHeaderTemplate>
         </ListView>
     </StackLayout>
+        <ActivityIndicator x:Name="LoadingIndicator" Color="{StaticResource Brand}" IsRunning="False" IsVisible="False"
+                           InputTransparent="True" HorizontalOptions="Center" VerticalOptions="Center"/>
+    </Grid>
 </ContentPage>

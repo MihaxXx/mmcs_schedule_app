@@ -25,10 +25,11 @@ public static class MauiProgram
             };
         });
 
+        Android.Content.Res.ColorStateList transparent =
+            Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent)!;
         PickerHandler.Mapper.AppendToMapping("NoUnderline", (handler, _) =>
         {
-            handler.PlatformView.BackgroundTintList =
-                Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+            handler.PlatformView.BackgroundTintList = transparent;
         });
 
         return builder.Build();

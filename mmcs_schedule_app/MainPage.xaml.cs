@@ -265,22 +265,24 @@ public partial class MainPage
     }
 
 
+    private readonly Button[] roleButtons;
+
     public MainPage()
     {
         InitializeComponent();
+        roleButtons = [StudentButton, TeacherButton, RoomButton];
     }
     private void RoleButton_Clicked(object sender, EventArgs e)
     {
-        SelectRole(sender == TeacherButton ? 1 : sender == RoomButton ? 2 : 0);
+        SelectRole(Array.IndexOf(roleButtons, sender));
     }
 
     private void SelectRole(int role)
     {
-        Button[] buttons = [StudentButton, TeacherButton, RoomButton];
-        for (int i = 0; i < buttons.Length; i++)
+        for (int i = 0; i < roleButtons.Length; i++)
         {
             string key = i == role ? "RoleChipSelected" : "RoleChip";
-            buttons[i].Style = (Style)Application.Current!.Resources[key];
+            roleButtons[i].Style = (Style)Application.Current!.Resources[key];
         }
         GroupField.IsVisible = role == 0;
 
@@ -407,8 +409,10 @@ public partial class MainPage
                 "OK");
         }
         App.IsLoggedIn = true;
-        Navigation.InsertPageBefore(new ScheduleView(user.Info, user.OwnerId, user.Header), this);
-        await Navigation.PopAsync();
+        ScheduleView schedule = new(user.Info, user.OwnerId, user.Header);
+        NavigationPage.SetHasBackButton(schedule, false);
+        await Navigation.PushAsync(schedule);
+        Navigation.RemovePage(this);
     }
 
     public static string StuDegreeShort(string degree)
