@@ -12,7 +12,8 @@ public static class MauiProgram
         builder
             .UseSharedMauiApp();
 
-        // Modal pages live in their own window, which would otherwise draw dark status bar icons
+        // The status bar is orange in both themes; modal pages live in their own window, which would
+        // otherwise follow the system theme and draw dark icons in light mode
         PageHandler.Mapper.AppendToMapping("LightIconsStatusBar", (handler, _) =>
         {
             handler.PlatformView.ViewAttachedToWindow += (sender, _) =>
@@ -22,6 +23,12 @@ public static class MauiProgram
                     ViewCompat.GetWindowInsetsController(view)?.AppearanceLightStatusBars = false;
                 }
             };
+        });
+
+        PickerHandler.Mapper.AppendToMapping("NoUnderline", (handler, _) =>
+        {
+            handler.PlatformView.BackgroundTintList =
+                Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
         });
 
         return builder.Build();

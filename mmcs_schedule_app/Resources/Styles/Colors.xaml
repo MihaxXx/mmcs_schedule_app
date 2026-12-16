@@ -28,6 +28,23 @@
     <Color x:Key="Gray900">#212121</Color>
     <Color x:Key="Gray950">#141414</Color>
 
+    <Color x:Key="Brand">#E77844</Color>
+    <Color x:Key="Ink">#1F1A17</Color>
+    <Color x:Key="PageLight">#EEF0F3</Color>
+    <Color x:Key="PageDark">#0F1012</Color>
+    <Color x:Key="CardLight">#FFFFFF</Color>
+    <Color x:Key="CardDark">#1A1B1E</Color>
+    <Color x:Key="LineLight">#E2E5E9</Color>
+    <Color x:Key="LineDark">#2B2D31</Color>
+    <Color x:Key="MutedLight">#6B7280</Color>
+    <Color x:Key="MutedDark">#9AA0A6</Color>
+    <Color x:Key="AccentTextLight">#C2490B</Color>
+    <Color x:Key="AccentTextDark">#FF9559</Color>
+    <Color x:Key="ChipLight">#EEF0F3</Color>
+    <Color x:Key="ChipDark">#2A2C30</Color>
+    <Color x:Key="TextLight">#14161A</Color>
+    <Color x:Key="TextDark">#ECEDEF</Color>
+
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
     <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>

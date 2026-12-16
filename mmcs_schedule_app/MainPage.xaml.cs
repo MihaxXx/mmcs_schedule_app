@@ -110,15 +110,15 @@ public partial class MainPage
             switch (user.Info)
             {
                 case User.UserInfo.Teacher:
-                    RolePicker.SelectedIndex = 1;
+                    SelectRole(1);
                     OwnerPicker.SelectedIndex = Array.FindIndex(teachers, t => t.Id == user.TeacherId);
                     break;
                 case User.UserInfo.Room:
-                    RolePicker.SelectedIndex = 2;
+                    SelectRole(2);
                     OwnerPicker.SelectedIndex = Array.FindIndex(rooms, r => r.Id == user.RoomId);
                     break;
                 default:
-                    RolePicker.SelectedIndex = 0;
+                    SelectRole(0);
                     int gradeIndex = FindSavedGradeIndex();
                     if (gradeIndex >= 0)
                     {
@@ -130,6 +130,10 @@ public partial class MainPage
             App.IsLoggedIn = false;
             File.Delete(App.FileName);
             App.User = new User();
+        }
+        else
+        {
+            SelectRole(0);
         }
     }
 
@@ -173,7 +177,8 @@ public partial class MainPage
             rooms = [.. (await GetRoomsAsync(info)).Where(r => !string.IsNullOrWhiteSpace(r.Name))];
             dataInfo = info;
             isDataLoaded = info.StaleSince is null;
-            RolePicker.IsEnabled = true;
+            RoleChips.IsEnabled = true;
+            RoleChips.Opacity = 1;
             return true;
         }
         catch (ScheduleUnavailableException)
@@ -264,9 +269,22 @@ public partial class MainPage
     {
         InitializeComponent();
     }
-    private void RolePicker_SelectedIndexChanged(object sender, EventArgs e)
+    private void RoleButton_Clicked(object sender, EventArgs e)
     {
-        if (sender is not Picker picker || picker.SelectedIndex == 0)
+        SelectRole(sender == TeacherButton ? 1 : sender == RoomButton ? 2 : 0);
+    }
+
+    private void SelectRole(int role)
+    {
+        Button[] buttons = [StudentButton, TeacherButton, RoomButton];
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            string key = i == role ? "RoleChipSelected" : "RoleChip";
+            buttons[i].Style = (Style)Application.Current!.Resources[key];
+        }
+        GroupField.IsVisible = role == 0;
+
+        if (role == 0)
         {
             //Set to fix user is a student, later reaasigned to correct grade
             user.Info = User.UserInfo.Bachelor;
@@ -277,7 +295,7 @@ public partial class MainPage
                 OwnerPicker.Items.Add(StuDegree(grade.Degree) + " " + grade.Number + " курс");
             }
         }
-        else if (picker.SelectedIndex == 1)
+        else if (role == 1)
         {
             user.Info = User.UserInfo.Teacher;
             OwnerPicker.Items.Clear();
@@ -287,7 +305,7 @@ public partial class MainPage
                 OwnerPicker.Items.Add(teacher.Name);
             }
         }
-        else if (picker.SelectedIndex == 2)
+        else
         {
             user.Info = User.UserInfo.Room;
             OwnerPicker.Items.Clear();

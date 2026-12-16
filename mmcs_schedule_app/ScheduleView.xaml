@@ -4,72 +4,72 @@
              xmlns:local="clr-namespace:mmcs_schedule_app"
              x:Class="mmcs_schedule_app.ScheduleView">
     <ContentPage.ToolbarItems>
-        <ToolbarItem 
+        <ToolbarItem
             Order="Primary"
             Priority="0"
-            Clicked="OnChangeWeekClicked">
-            <ToolbarItem.IconImageSource>
-                <FileImageSource File="{AppThemeBinding Light=import_export.png, Dark=import_export_dark.png}"/>
-            </ToolbarItem.IconImageSource>
-        </ToolbarItem>
-        <ToolbarItem 
+            IconImageSource="import_export_dark.png"
+            Clicked="OnChangeWeekClicked"/>
+        <ToolbarItem
             Order="Primary"
             Priority="0"
-            Clicked="OnExitClicked">
-            <ToolbarItem.IconImageSource>
-                <FileImageSource File="{AppThemeBinding Light=exit_to_app.png, Dark=exit_to_app_dark.png}"/>
-            </ToolbarItem.IconImageSource>
-        </ToolbarItem>
+            IconImageSource="exit_to_app_dark.png"
+            Clicked="OnExitClicked"/>
     </ContentPage.ToolbarItems>
     <StackLayout>
-        <ActivityIndicator x:Name="LoadingIndicator" IsRunning="False" IsVisible="False"/>
+        <ActivityIndicator x:Name="LoadingIndicator" Color="{StaticResource Brand}" IsRunning="False" IsVisible="False"/>
         <local:StatusBanner x:Name="Banner" RetryClicked="Banner_RetryClicked"/>
         <ListView ItemsSource="{Binding GroupedLessons}"
-                  GroupDisplayBinding="{Binding Key}"
                   IsGroupingEnabled="True"
                   HasUnevenRows="True"
                   CachingStrategy="RecycleElement"
+                  SeparatorVisibility="None"
+                  BackgroundColor="Transparent"
                   SelectionMode="None"
                   ItemTapped="OnListItemTapped">
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="local:LessonItem">
                     <ViewCell>
-                        <Grid Padding="10,0">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Label Grid.RowSpan="2"
-                                   Grid.Column="0"
-                                   Text="{Binding Time}"
-                                   FontAttributes="Bold"
-                                   Padding="5,0"/>
-                            <Label Grid.Row="0"
-                                   Grid.Column="1"
-                                   Text="{Binding Name}"/>
-                            <Label Grid.Row="1"
-                                   Grid.Column="1"
-                                   Text="{Binding Notes}"
-                                   FontAttributes="Italic"/>
-                            <Label Grid.RowSpan="2"
-                                   Grid.Column="2"
-                                   Text="{Binding Room}"
-                                   FontAttributes="Bold"
-                                   Padding="5,0"/>
+                        <Grid ColumnDefinitions="4,*"
+                              BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}">
+                            <BoxView Color="{StaticResource Brand}" IsVisible="{Binding IsCurrent}"/>
+                            <Grid Grid.Column="1" Padding="12,8,14,8" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" MinimumWidthRequest="42">
+                                    <Label Text="{Binding Timeslot.StartTime}" Style="{StaticResource Accent}"
+                                           FontFamily="OpenSansSemibold" FontSize="14"/>
+                                    <Label Text="{Binding Timeslot.FinishTime}" Style="{StaticResource Muted}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                    <Label Text="{Binding Name}" Style="{StaticResource Emphasis}"/>
+                                    <Label Text="{Binding Notes}" Style="{StaticResource Muted}" IsVisible="{Binding HasNotes}"/>
+                                </VerticalStackLayout>
+                                <Border Grid.Column="2" Style="{StaticResource Chip}" VerticalOptions="Center"
+                                        MaximumWidthRequest="140" IsVisible="{Binding HasRoom}">
+                                    <Label Text="{Binding Room}" Style="{StaticResource Emphasis}" FontSize="12.5"
+                                           HorizontalTextAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                            <BoxView Grid.ColumnSpan="2" HeightRequest="1" VerticalOptions="End"
+                                     Color="{AppThemeBinding Light={StaticResource LineLight}, Dark={StaticResource LineDark}}"/>
                         </Grid>
                     </ViewCell>
                 </DataTemplate>
             </ListView.ItemTemplate>
             <ListView.GroupHeaderTemplate>
-                <DataTemplate>
+                <DataTemplate x:DataType="local:DayGroup">
                     <ViewCell>
-                        <Label Text="{Binding Key}"
-                               Padding="5,0"/>
+                        <Grid Padding="16,14,16,6" ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding Title}" Style="{StaticResource Muted}"
+                                   FontFamily="OpenSansSemibold" FontSize="12" TextTransform="Uppercase"
+                                   CharacterSpacing="1.2">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsToday}" Value="True">
+                                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AccentTextLight}, Dark={StaticResource AccentTextDark}}"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label Grid.Column="1" Text="сегодня" Style="{StaticResource Accent}" FontSize="12"
+                                   VerticalOptions="Center" IsVisible="{Binding IsToday}"/>
+                        </Grid>
                     </ViewCell>
                 </DataTemplate>
             </ListView.GroupHeaderTemplate>
