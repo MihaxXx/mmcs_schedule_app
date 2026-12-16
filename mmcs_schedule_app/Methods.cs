@@ -26,6 +26,27 @@ public class TimeOfLesson
         return $"{StartHour:D2}:{StartMinute:D2}\n{FinishHour:D2}:{FinishMinute:D2}";
     }
 
+    public string StartTime => $"{StartHour:D2}:{StartMinute:D2}";
+
+    public string FinishTime => $"{FinishHour:D2}:{FinishMinute:D2}";
+
+    /// <summary>
+    /// Whether the lesson is going on at <paramref name="moscowNow"/>. The schedule is published in
+    /// Moscow time, whatever time zone the device is in.
+    /// </summary>
+    /// <param name="moscowNow">The current time in Moscow</param>
+    /// <param name="currentWeek">The week type of the current week, for lessons of one week only</param>
+    public bool IsRunningAt(DateTime moscowNow, WeekType currentWeek)
+    {
+        if (Day != WeekMethods.DayOfWeekIndex(moscowNow) || (Week != -1 && Week != (int)currentWeek))
+        {
+            return false;
+        }
+
+        int minutes = moscowNow.Hour * 60 + moscowNow.Minute;
+        return minutes >= StartHour * 60 + StartMinute && minutes < FinishHour * 60 + FinishMinute;
+    }
+
     /// <summary>
     /// Silent convert time units from string to integer
     /// </summary>
@@ -64,6 +85,14 @@ public class TimeOfLesson
 public static class WeekMethods
 {
     public static int GetCurDayOfWeek() => ((int)DateTime.Now.DayOfWeek + 6) % 7;
+
+    /// <summary>
+    /// The current time in Moscow (UTC+3, without daylight saving), the time zone of the schedule
+    /// </summary>
+    public static DateTime MoscowNow => DateTime.UtcNow.AddHours(3);
+
+    /// <returns>0..6 = пн..вс</returns>
+    public static int DayOfWeekIndex(DateTime date) => ((int)date.DayOfWeek + 6) % 7;
 
     /// <summary>
     /// Request current week

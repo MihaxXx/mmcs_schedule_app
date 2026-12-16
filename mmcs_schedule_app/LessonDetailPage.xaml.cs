@@ -15,6 +15,8 @@ public class LessonItemInfo
     public Func<Task>? MainAction { get; }
     public Func<Task>? SubAction { get; }
     public bool HasSubText => !string.IsNullOrEmpty(SubText);
+    public bool IsMainTappable => MainAction != null;
+    public bool IsSubTappable => SubAction != null;
 
     public LessonItemInfo(string mainText, string subText, Func<Task>? mainAction,
         Func<Task>? subAction = null)
@@ -36,6 +38,7 @@ public partial class LessonDetailPage
     public string LessonInfo { get; set; } = "";
     public string WeekType { get; set; } = "";
     public string ListLabel { get; set; } = "";
+    public bool HasListLabel => ListLabel.Length > 0;
 
     public ObservableCollection<LessonItemInfo> Links { get; set; } = [];
 
@@ -64,8 +67,6 @@ public partial class LessonDetailPage
     {
         SetupCommonInfo(disciplineName, timeslot, lessonInfo);
 
-        ListLabel = "Преподаватели:";
-
         foreach (Curriculum curriculum in curricula
             .OrderBy(c => c.TeacherName, StringComparer.OrdinalIgnoreCase)
             .ThenBy(c => c.RoomName, StringComparer.OrdinalIgnoreCase))
@@ -88,7 +89,7 @@ public partial class LessonDetailPage
     {
         SetupCommonInfo(disciplineName, timeslot, lessonInfo);
 
-        ListLabel = "Группы:";
+        ListLabel = "Группы";
 
         if (forRoom)
         {
@@ -146,7 +147,7 @@ public partial class LessonDetailPage
 
         Weekday = "\n" + ScheduleView.GetDayName(timeslot.Day);
 
-        Timeslot = "\n" + $"{timeslot.StartHour:D2}:{timeslot.StartMinute:D2}"
+        Timeslot = ", " + $"{timeslot.StartHour:D2}:{timeslot.StartMinute:D2}"
             + $" - {timeslot.FinishHour:D2}:{timeslot.FinishMinute:D2}";
 
         LessonInfo = string.IsNullOrEmpty(lessonInfo) ? "" : "\n" + lessonInfo;
