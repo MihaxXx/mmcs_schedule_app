@@ -60,15 +60,14 @@
                         <Grid Padding="16,14,16,6" ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Title}" Style="{StaticResource Muted}"
                                    FontFamily="OpenSansSemibold" TextTransform="Uppercase"
-                                   CharacterSpacing="1.2">
-                                <Label.Triggers>
-                                    <DataTrigger TargetType="Label" Binding="{Binding IsToday}" Value="True">
-                                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AccentTextLight}, Dark={StaticResource AccentTextDark}}"/>
-                                    </DataTrigger>
-                                </Label.Triggers>
-                            </Label>
-                            <Label Grid.Column="1" Text="сегодня" Style="{StaticResource Accent}" FontSize="12"
-                                   VerticalOptions="Center" IsVisible="{Binding IsToday}"/>
+                                   CharacterSpacing="1.2" VerticalOptions="Center"/>
+                            <Border Grid.Column="1" Padding="8,1" StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8" VerticalOptions="Center"
+                                    Background="{StaticResource Brand}"
+                                    IsVisible="{Binding IsToday}">
+                                <Label Text="сегодня" TextColor="{StaticResource White}"
+                                       FontFamily="OpenSansSemibold" FontSize="11"/>
+                            </Border>
                         </Grid>
                     </ViewCell>
                 </DataTemplate>
