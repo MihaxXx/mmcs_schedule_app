@@ -205,15 +205,16 @@ public partial class ScheduleView
         foreach ((Lesson, List<Curriculum>, List<TechGroup>) lessonData in schedule)
         {
             TimeOfLesson slot = TimeOfLesson.Parse(lessonData.Item1.Timeslot);
+            List<string> groups = GroupsSummary(lessonData.Item3);
             string people = forRoom
                 ? TeachersLine(lessonData.Item2.Select(c => c.TeacherName))
-                : string.Join(", ", GroupsSummary(lessonData.Item3));
+                : string.Join(", ", groups);
             lessons.Add(new LessonItem(
                 slot.ToString(),
                 string.Join("\n", DistinctSorted(lessonData.Item2.Select(c => c.SubjectName))),
                 JoinLines(lessonData.Item1.Info, people, slot.WeekName),
                 forRoom
-                    ? string.Join("\n", GroupsSummary(lessonData.Item3))
+                    ? string.Join("\n", groups)
                     : RoomsColumn(lessonData.Item2),
                 string.Join("\n", lessonData.Item3.Select(
                     g => $"• {StuDegreeShort(g.Degree)} {g.GradeNumber}.{g.GroupNumber}")),

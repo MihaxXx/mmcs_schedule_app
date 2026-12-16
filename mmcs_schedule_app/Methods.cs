@@ -23,7 +23,7 @@ public class TimeOfLesson
 
     public override string ToString()
     {
-        return $"{StartHour:D2}:{StartMinute:D2}\n{FinishHour:D2}:{FinishMinute:D2}";
+        return $"{StartTime}\n{FinishTime}";
     }
 
     public string StartTime => $"{StartHour:D2}:{StartMinute:D2}";
@@ -84,7 +84,7 @@ public class TimeOfLesson
 
 public static class WeekMethods
 {
-    public static int GetCurDayOfWeek() => ((int)DateTime.Now.DayOfWeek + 6) % 7;
+    public static int GetCurDayOfWeek() => DayOfWeekIndex(DateTime.Now);
 
     /// <summary>
     /// The current time in Moscow (UTC+3, without daylight saving), the time zone of the schedule

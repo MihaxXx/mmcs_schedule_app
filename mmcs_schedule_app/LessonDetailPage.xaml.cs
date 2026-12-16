@@ -147,8 +147,7 @@ public partial class LessonDetailPage
 
         Weekday = "\n" + ScheduleView.GetDayName(timeslot.Day);
 
-        Timeslot = ", " + $"{timeslot.StartHour:D2}:{timeslot.StartMinute:D2}"
-            + $" - {timeslot.FinishHour:D2}:{timeslot.FinishMinute:D2}";
+        Timeslot = $", {timeslot.StartTime} - {timeslot.FinishTime}";
 
         LessonInfo = string.IsNullOrEmpty(lessonInfo) ? "" : "\n" + lessonInfo;
 
